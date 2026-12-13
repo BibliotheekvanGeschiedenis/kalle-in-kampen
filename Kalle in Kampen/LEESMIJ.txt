@@ -1,0 +1,16 @@
+KALLE IN KAMPEN - deel 1 - speelversie
+======================================
+
+Zo speel je het spel:
+1. Pak deze zip uit (rechtermuisknop > Alles uitpakken). Gewoon dubbelklikken in de zip werkt niet.
+2. Open het bestand index.html. Het spel opent in je webbrowser.
+3. Klik op "Begin het verhaal".
+
+Er is geen internet nodig en je hoeft niets te installeren.
+
+Opslaan: typ "bewaar" in het spel. Je spel wordt in de browser bewaard.
+Speel daarom steeds op dezelfde computer en in dezelfde browser.
+Verder spelen: typ "herstel".
+
+Voor de docent: je kunt de hele map ook op de schoolsite of in de ELO zetten.
+Leerlingen openen dan index.html via de link.

@@ -1,0 +1,87 @@
+/* Middeleeuwse opmaak voor Kalle in Kampen */
+@font-face { font-family: 'UnifrakturMaguntia'; src: url('fonts/unifrakturmaguntia-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'IM Fell English'; font-style: normal; src: url('fonts/im-fell-english-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'IM Fell English'; font-style: italic; src: url('fonts/im-fell-english-latin-400-italic.woff2') format('woff2'); font-display: swap; }
+
+:root {
+  --perkament: #f3e6c4;
+  --perkament-donker: #e4d0a0;
+  --inkt: #2b1d0e;
+  --rood: #8b1a1a;
+  --goud: #a67c2e;
+  --rand: #5a3d1a;
+}
+
+html, body {
+  margin: 0;
+  background: #3b2a17 radial-gradient(circle at 50% 30%, #5a4126 0%, #2a1d0f 100%);
+  color: var(--inkt);
+  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+}
+
+/* Voorpagina */
+.voorpagina { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; box-sizing: border-box; }
+.perkament {
+  max-width: 42rem; padding: 3rem 3.5rem; text-align: center;
+  background: var(--perkament) radial-gradient(ellipse at center, #f8eed3 0%, var(--perkament) 60%, var(--perkament-donker) 100%);
+  border: 3px double var(--rand); border-radius: 4px;
+  box-shadow: 0 0 0 8px var(--perkament-donker), 0 0 0 11px var(--rand), 0 20px 50px rgba(0,0,0,.6);
+}
+h1 { font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif; font-weight: normal; font-size: 3.4rem; color: var(--rood); margin: .2rem 0; }
+.initiaal-regel { font-style: italic; color: var(--goud); letter-spacing: .15em; margin: 0; }
+.ondertitel { font-style: italic; margin-top: 0; }
+.sierlijn { height: 2px; margin: 1.5rem auto; width: 60%; background: linear-gradient(90deg, transparent, var(--goud), transparent); }
+.intro { text-align: left; font-size: 1.2rem; line-height: 1.6; }
+.initiaal { float: left; font-family: 'UnifrakturMaguntia', serif; font-size: 3.6rem; line-height: .8; color: var(--rood); margin: .3rem .4rem 0 0; }
+.knop {
+  display: inline-block; margin: 1.5rem 0 1rem; padding: .7rem 1.8rem;
+  background: var(--rood); color: var(--perkament); text-decoration: none;
+  font-size: 1.3rem; border: 2px solid var(--goud); border-radius: 3px;
+}
+.knop:hover { background: #a52222; }
+.klein { font-size: .95rem; font-style: italic; }
+
+/* Het spelscherm (Parchment / GlkOte) */
+#gameport, .gameport {
+  background: var(--perkament) radial-gradient(ellipse at center, #f8eed3 0%, var(--perkament) 70%, var(--perkament-donker) 100%) !important;
+  border: 3px double var(--rand);
+  box-shadow: 0 0 0 6px var(--perkament-donker), 0 0 0 9px var(--rand), 0 20px 50px rgba(0,0,0,.6);
+  max-width: 50rem; margin: 1.5rem auto !important;
+}
+.BufferWindow, .BufferWindow .BufferLine, .buffer {
+  background: transparent !important; color: var(--inkt) !important;
+  font-family: 'IM Fell English', Georgia, serif !important; font-size: 1.15rem !important; line-height: 1.55 !important;
+}
+.GridWindow, .grid {
+  background: var(--rand) !important; color: var(--perkament) !important;
+  font-family: 'IM Fell English', Georgia, serif !important;
+}
+.Style_header, .Style_subheader, .Style_alert { color: var(--rood) !important; font-weight: bold; }
+.Style_emphasized { font-style: italic; color: #4a3417 !important; }
+.Style_input, .Input, input.Input { color: var(--rood) !important; font-family: 'IM Fell English', Georgia, serif !important; font-size: 1.15rem !important; }
+.Style_preformatted { font-family: 'Courier New', monospace !important; }
+
+/* Speelpagina */
+body.spel { height: 100vh; overflow: hidden; }
+.spelkop {
+  position: absolute; top: 0; left: 0; right: 0; height: 64px;
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  color: var(--perkament);
+}
+.speltitel { font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif; font-size: 2.2rem; color: #f0d78c; }
+.spelonder { font-style: italic; color: var(--perkament-donker); }
+.terug { position: absolute; left: 1.2rem; color: var(--perkament-donker); text-decoration: none; font-style: italic; }
+.terug:hover { color: #fff; }
+body.spel #gameport {
+  position: absolute !important; top: 76px; bottom: 18px;
+  left: 50%; transform: translateX(-50%);
+  width: min(52rem, 94vw); margin: 0 !important;
+  border-radius: 3px;
+}
+#loadingpane { text-align: center; padding-top: 4rem; color: var(--inkt); }
+.BufferWindow { padding: 1rem 2rem !important; }
+@media (max-width: 600px) { .spelonder { display: none; } .speltitel { font-size: 1.6rem; } .BufferWindow { padding: .6rem .8rem !important; } }
+
+/* Nederlandse 'verder'-knop in plaats van 'More' */
+.MorePrompt { font-size: 0 !important; background: var(--rood) !important; color: var(--perkament) !important; padding: .2rem .7rem !important; border-radius: 3px; }
+.MorePrompt::after { content: "Verder \25BC"; font-size: 1rem; font-family: 'IM Fell English', Georgia, serif; }
